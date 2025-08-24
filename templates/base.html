@@ -1,0 +1,128 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Youth Capacity Trainers Forum – Uganda | Empowering Youth</title>
+    <meta name="description" content="Empowering Uganda’s youth with skills, knowledge, and hope for tomorrow through capacity building, health awareness, and guidance programs.">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    <link rel="preload" href="{% static 'css/site.css' %}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static 'css/site.css' %}"></noscript>
+</head>
+<script src="{% static 'js/site.js' %}"></script>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <a href="{% url 'home' %}" class="logo">
+                <img src="{% static 'images/logo.png' %}" alt="YCBF Uganda Logo">
+                YCBF Uganda
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'about' %}">About Us</a></li>
+                    <li><a href="{% url 'programs' %}">Programs</a></li>
+                    <li><a href="{% url 'impact' %}">Impact</a></li>
+                    <li><a href="{% url 'join' %}">Join Us</a></li>
+                    <li><a href="{% url 'spotlight' %}">Spotlight</a></li>
+                    <li><a href="{% url 'donate' %}">Donate</a></li>
+                    <li><a href="{% url 'opportunities' %}">Opportunities</a></li>
+                    <li><a href="{% url 'join' %}" class="btn btn-secondary">Join Us</a></li>
+                    <li><a href="{% url 'donate' %}" class="btn btn-primary">Donate</a></li>
+                    {% if user.is_authenticated %}
+                    <span>Hi, {{ user.username }}!</span>
+                    <li><a href="{% url 'logout' %}">Logout</a></li>
+                  {% else %}
+                  <li><a href="{% url 'login' %}">Login</a></li>
+                  <li><a href="{% url 'signup' %}">Sign Up</a></li>
+                  {% endif %}
+                </ul>
+            </nav>
+            <button class="hamburger-menu" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <nav class="mobile-nav">
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'about' %}">About Us</a></li>
+                <li><a href="{% url 'programs' %}">Programs</a></li>
+                <li><a href="{% url 'impact' %}">Impact</a></li>
+                <li><a href="{% url 'join' %}">Join Us</a></li>
+                <li><a href="{% url 'spotlight' %}">Spotlight</a></li>
+                <li><a href="{% url 'donate' %}">Donate</a></li>
+                <li><a href="{% url 'opportunities' %}">Opportunities</a></li>
+                <li><a href="{% url 'join' %}" class="btn btn-secondary">Join Us</a></li>
+                <li><a href="{% url 'donate' %}" class="btn btn-primary">Donate</a></li>
+                {% if user.is_authenticated %}
+                <span>Hi, {{ user.username }}!</span>
+                <li><a href="{% url 'logout' %}">Logout</a></li>
+              {% else %}
+              <li><a href="{% url 'login' %}">Login</a></li>
+              <li><a href="{% url 'signup' %}">Sign Up</a></li>
+              {% endif %}
+            </ul>
+        </nav>
+    </header>
+  
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer (directly in base.html) -->
+  <footer class="main-footer">
+    <div class="container">
+        <div class="footer-col about-col">
+            <a href="index.html" class="logo" style="font-size: 1.8em; margin-bottom: 15px;">
+                <img src="{% static 'images/programs_intro.jpg' %}" alt="YCBF Uganda Logo" style="filter: invert(1);">
+                YCBF Uganda
+            </a>
+            <p>Empowering Uganda's youth with skills, knowledge, and hope for tomorrow. We build a brighter future, one young person at a time.</p>
+            <div class="footer-social-links">
+                <a href="https://www.facebook.com/ycwfuganda" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://twitter.com/ycwfuganda" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.instagram.com/ycwfuganda" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/256770123456" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="{% url 'about' %}">About Us</a></li>
+                <li><a href="{% url 'programs' %}">Programs</a></li>
+                <li><a href="{% url 'impact' %}">Impact</a></li>
+                <li><a href="{% url 'join' %}">Join Us</a></li>
+                <li><a href="{% url 'blog' %}">Blog</a></li>
+                <li><a href="{% url 'donate' %}">Donate</a></li>
+                <li><a href="{% url 'contact' %}">Contact Us</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contact Info</h4>
+            <p><i class="fas fa-map-marker-alt"></i> Plot 123, Example Rd, Kampala, UG</p>
+            <p><i class="fas fa-phone"></i> <a href="tel: +256770123456">+256 770 123 456</a></p>
+            <p><i class="fas fa-envelope"></i> <a href="mailto:info@YCBFuganda.org">info@YCBFuganda.org</a></p>
+        </div>
+        <div class="footer-col footer-newsletter">
+            <h4>Newsletter</h4>
+            <p>Stay updated with our latest news and events!</p>
+            <form action="index.html#" method="POST">
+                <input type="email" placeholder="Your Email" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </div>
+    <div class="footer-bottom-text">
+        <p>&copy; 2025 The Youth Capacity Trainers Forum – Uganda. All Rights Reserved.</p>
+    </div>
+</footer>
+
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,3191 @@
+
+/* --- CSS Variables --- */
+:root {
+    --purple-main: #6F2DBD; /* Deep Purple for headings, accents */
+    --purple-light: #8E44AD; /* Lighter purple for subtle accents */
+    --green-main: #27AE60; /* Vibrant Green for highlights, health */
+    --green-light: #2ECC71; /* Lighter green for backgrounds */
+    --blue-main: #3498DB; /* Calming Blue for backgrounds, trust */
+    --blue-light: #5DADE2; /* Lighter blue for sections */
+    --white-text: #FFFFFF;
+    --dark-text: #333333;
+    --light-grey-bg: #F8F8F8;
+    --medium-grey-text: #666666;
+    --border-color: #DDDDDD;
+
+    --header-height: 80px;
+}
+
+/* --- Base Styles --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    color: var(--dark-text);
+    line-height: 1.6;
+    background-color: var(--light-grey-bg);
+    scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+    color: var(--purple-main);
+    margin-bottom: 0.8em;
+    line-height: 1.2;
+}
+
+a {
+    color: var(--purple-main);
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+a:hover {
+    color: var(--green-main);
+    transform: translateY(-2px);
+}
+
+p {
+    margin-bottom: 1em;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 50px; /* Pill shape */
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 1em;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.btn-primary {
+    background-color: var(--purple-main);
+    color: var(--white-text);
+}
+
+.btn-primary:hover {
+    background-color: var(--purple-light);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.btn-secondary {
+    background-color: var(--green-main);
+    color: var(--white-text);
+}
+
+.btn-secondary:hover {
+    background-color: var(--green-light);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.btn-tertiary {
+    background-color: transparent;
+    border: 2px solid var(--purple-main);
+    color: var(--purple-main);
+}
+
+.btn-tertiary:hover {
+    background-color: var(--purple-main);
+    color: var(--white-text);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.section-padding {
+    padding: 80px 0;
+    position: relative;
+}
+
+.section-title {
+    font-size: 2.8em;
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+    padding-bottom: 15px;
+    color: var(--purple-main);
+    padding-top: 80px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background-color: var(--green-main);
+    border-radius: 2px;
+}
+
+/* --- Header --- */
+.main-header {
+    background-color: var(--white-text);
+    padding: 15px 0;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.main-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: calc(var(--header-height) - 30px); /* Adjust height */
+}
+
+.logo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.7em;
+    font-weight: 700;
+    color: var(--purple-main);
+    display: flex;
+    align-items: center;
+}
+.logo img {
+    height: 40px; /* Adjust as needed */
+    margin-right: 10px;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.main-nav a {
+    font-weight: 600;
+    color: var(--dark-text);
+    padding: 5px 0;
+    position: relative;
+}
+
+.main-nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 3px;
+    background-color: var(--green-main);
+    transition: width 0.3s ease;
+}
+
+.main-nav a:hover::after,
+.main-nav a.active::after {
+    width: 100%;
+}
+
+/* Hamburger Menu for Mobile */
+.hamburger-menu {
+    display: none;
+    width: 30px;
+    height: 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0;
+    z-index: 1100;
+}
+
+.hamburger-menu span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: var(--purple-main);
+    border-radius: 2px;
+    transition: all 0.3s ease-in-out;
+}
+
+.hamburger-menu.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.hamburger-menu.active span:nth-child(2) { opacity: 0; }
+.hamburger-menu.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* Mobile Nav Overlay */
+.mobile-nav {
+    display: none;
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    width: 100%;
+    height: calc(100% - var(--header-height));
+    background-color: rgba(255, 255, 255, 0.95);
+    padding-top: 30px;
+    transform: translateX(100%);
+    transition: transform 0.4s ease-out;
+    z-index: 999;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow-y: auto;
+}
+
+.mobile-nav.active { transform: translateX(0%); }
+
+.mobile-nav ul {
+    list-style: none;
+    padding: 0;
+    width: 100%;
+    text-align: center;
+}
+
+.mobile-nav li {
+    margin-bottom: 25px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+}
+
+.mobile-nav.active li { opacity: 1; transform: translateY(0); }
+.mobile-nav.active li:nth-child(1) { transition-delay: 0.1s; }
+.mobile-nav.active li:nth-child(2) { transition-delay: 0.15s; }
+.mobile-nav.active li:nth-child(3) { transition-delay: 0.2s; }
+.mobile-nav.active li:nth-child(4) { transition-delay: 0.25s; }
+.mobile-nav.active li:nth-child(5) { transition-delay: 0.3s; }
+.mobile-nav.active li:nth-child(6) { transition-delay: 0.35s; }
+.mobile-nav.active li:nth-child(7) { transition-delay: 0.4s; }
+.mobile-nav.active li:nth-child(8) { transition-delay: 0.45s; }
+
+
+.mobile-nav a, .mobile-nav .btn {
+    display: block;
+    font-size: 1.4em;
+    color: var(--dark-text);
+    font-weight: 700;
+    padding: 10px 0;
+}
+.mobile-nav .btn {
+    margin-top: 20px;
+    width: 80%;
+    max-width: 250px;
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.app.goo.gl/5qKQBWZCuCm7tzNE8') no-repeat center center/cover;
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--white-text);
+    position: relative;
+}
+
+.hero-content h1 {
+    font-size: 3.8em;
+    margin-bottom: 25px;
+    color: var(--white-text);
+    text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.hero-content .tagline {
+    font-size: 1.6em;
+    margin-bottom: 40px;
+    font-weight: 400;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* --- Featured Icons Section --- */
+.featured-icons-section {
+    padding: 60px 0;
+    background-color: var(--white-text);
+    border-bottom: 1px solid var(--border-color);
+    margin-top: -80px; /* Overlap with hero */
+    position: relative;
+    z-index: 10;
+}
+
+.icon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    text-align: center;
+}
+
+.icon-item {
+    background-color: var(--light-grey-bg);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+.icon-item .icon {
+    font-size: 3.5em;
+    margin-bottom: 15px;
+    color: var(--purple-main);
+}
+.icon-item:nth-child(1) .icon { color: var(--purple-main); } /* Education */
+.icon-item:nth-child(2) .icon { color: var(--green-main); } /* Health */
+.icon-item:nth-child(3) .icon { color: var(--blue-main); } /* Guidance */
+
+.icon-item h3 {
+    font-size: 1.5em;
+    color: var(--dark-text);
+    margin-bottom: 0;
+}
+
+/* ============================================== */
+/* --- Testimonials Section (Scrollable Slider - ISOLATED & REVISED) --- */
+/* Add this as a NEW BLOCK in your css/style.css file.               */
+/* Do NOT replace existing sections.                                 */
+/* ============================================== */
+
+.testimonials-section {
+/* Background color from HTML inline style, or define here if you remove it from HTML */
+/* background-color: var(--light-grey-bg); */ /* Uncomment if you remove inline style */
+overflow: hidden; /* Prevent any overflow issues */
+}
+
+.testimonials-section .section-title {
+/* Assuming this is styled globally, no specific changes here */
+/* If your section title is broken, you might need to check global .section-title styles */
+}
+
+.testimonials-slider {
+display: flex;
+overflow-x: auto; /* Enables horizontal scrolling */
+scroll-snap-type: x mandatory; /* Snaps to cards when scrolling */
+-webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+gap: 30px; /* Space between cards */
+padding-bottom: 20px; /* Space for scrollbar */
+margin-top: 50px;
+justify-content: flex-start; /* Align cards to the start of the container */
+padding-left: 20px; /* Add padding to the left so first card isn't flush */
+padding-right: 20px; /* Add padding to the right for consistent spacing */
+box-sizing: border-box; /* Include padding in width */
+/* Hide scrollbar for aesthetics, but allow scrolling */
+scrollbar-width: none; /* Firefox */
+-ms-overflow-style: none;  /* IE and Edge */
+}
+
+.testimonials-slider::-webkit-scrollbar {
+display: none; /* Chrome, Safari, Opera */
+}
+
+.testimonials-section .testimonial-card { /* Highly specific selector */
+/* Make cards slightly wider and ensure they are responsive */
+flex: 0 0 calc(33.333% - 20px); /* Show 3 cards on desktop with gaps (3 cards, 2 gaps of 30px = 60px total gap) */
+min-width: 340px; /* Increased minimum width for better text fit */
+scroll-snap-align: start;
+background-color: var(--white-text);
+padding: 30px; /* Generous padding inside the card */
+border-radius: 10px;
+box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+text-align: left;
+position: relative;
+border-top: 5px solid var(--purple-main);
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+display: flex; /* Use flexbox for content inside card */
+flex-direction: column;
+justify-content: space-between; /* Pushes content to top/bottom */
+align-items: flex-start; /* Align text to the left */
+min-height: 320px; /* Ensure consistent minimum height for cards */
+box-sizing: border-box; /* Crucial: padding included in width/height */
+}
+
+.testimonials-section .testimonial-card:hover { /* Highly specific selector */
+transform: translateY(-8px);
+box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+.testimonials-section .testimonial-card p { /* Highly specific selector for main quote text */
+font-style: italic;
+margin-bottom: 20px;
+color: var(--medium-grey-text);
+font-size: 0.95em;
+line-height: 1.6;
+flex-grow: 1;
+overflow: hidden;
+text-overflow: ellipsis;
+display: -webkit-box;
+-webkit-line-clamp: 5; /* Limit to 5 lines for quotes */
+-webkit-box-orient: vertical;
+}
+
+.testimonials-section .testimonial-card .author-info { /* Highly specific selector */
+display: flex;
+align-items: center;
+margin-top: auto;
+width: 100%;
+}
+
+.testimonials-section .testimonial-card .author-avatar { /* Highly specific selector */
+width: 60px;
+height: 60px;
+border-radius: 50%;
+object-fit: cover;
+margin-right: 15px;
+border: 2px solid var(--green-main);
+flex-shrink: 0;
+}
+
+.testimonials-section .testimonial-card .author-details { /* Highly specific selector */
+flex-grow: 1;
+overflow: hidden;
+}
+
+.testimonials-section .testimonial-card .author-details h4 { /* Highly specific selector */
+font-size: 1.2em;
+margin: 0;
+color: var(--dark-text);
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+.testimonials-section .testimonial-card .author-details p { /* Highly specific selector */
+margin: 0;
+font-size: 0.9em;
+color: var(--medium-grey-text);
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+/* --- See More Card Styling (Highly Specific) --- */
+.testimonials-section .testimonial-card.see-more-card { /* Highly specific selector */
+background: linear-gradient(135deg, var(--purple-main), var(--green-main));
+color: var(--white-text);
+text-align: center;
+justify-content: center;
+align-items: center;
+min-height: 320px;
+box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+border: none;
+padding: 30px;
+flex: 0 0 calc(33.333% - 20px);
+min-width: 340px;
+}
+
+.testimonials-section .see-more-card h3 { /* Highly specific selector */
+color: var(--white-text);
+font-size: 1.8em;
+margin-bottom: 15px;
+}
+
+.testimonials-section .see-more-card p { /* Highly specific selector */
+color: rgba(255, 255, 255, 0.9);
+font-size: 1.1em;
+margin-bottom: 30px;
+-webkit-line-clamp: unset;
+white-space: normal;
+}
+
+.testimonials-section .see-more-card .btn-secondary { /* Highly specific selector */
+background-color: var(--white-text);
+color: var(--purple-main);
+border: 2px solid var(--white-text);
+font-weight: 700;
+}
+
+.testimonials-section .see-more-card .btn-secondary:hover { /* Highly specific selector */
+background-color: transparent;
+color: var(--white-text);
+border-color: var(--white-text);
+transform: translateY(-2px);
+}
+
+
+/* In css/style.css, REPLACE your ENTIRE existing .testimonials-section block with this */
+
+/* ============================================== */
+/* --- Testimonials Section (Static Grid - REVISED) --- */
+/* ============================================== */
+.testimonials-section {
+padding: var(--section-padding-desktop);
+background-color: var(--white-text); /* Ensure a solid background */
+overflow: hidden; /* Prevent any overflow issues */
+}
+
+.testimonials-section .section-title {
+margin-bottom: 60px;
+color: var(--primary-color);
+text-align: center;
+}
+
+.testimonials-grid { /* New class for the grid container */
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* Flexible 3-column layout */
+gap: 30px; /* Space between testimonial cards */
+margin-top: 50px;
+justify-content: center; /* Center cards if they don't fill the row */
+max-width: 1100px; /* Limit the max width of the grid for better aesthetics */
+margin-left: auto;
+margin-right: auto;
+}
+
+.testimonials-section .testimonial-card { /* Highly specific selector */
+background-color: var(--light-grey-bg); /* Changed background for contrast */
+border-radius: 10px;
+box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+overflow: hidden;
+padding: 30px; /* Generous padding inside the card */
+text-align: left;
+position: relative;
+border-top: 5px solid var(--green-main); /* Accent border */
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+display: flex; /* Use flexbox for content inside card */
+flex-direction: column;
+justify-content: space-between; /* Pushes content to top/bottom */
+align-items: flex-start; /* Align text to the left */
+min-height: 320px; /* Ensure consistent minimum height for cards */
+box-sizing: border-box; /* Crucial: padding included in width/height */
+}
+
+.testimonials-section .testimonial-card:hover {
+transform: translateY(-8px);
+box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+.testimonials-section .testimonial-card p { /* Highly specific selector for main quote text */
+font-style: italic;
+margin-bottom: 20px;
+color: var(--medium-grey-text);
+font-size: 0.95em;
+line-height: 1.6;
+flex-grow: 1;
+overflow: hidden; /* Hide overflowing text */
+text-overflow: ellipsis; /* Add ellipsis for overflowing text */
+display: -webkit-box; /* For multi-line ellipsis */
+-webkit-line-clamp: 5; /* Limit to 5 lines for quotes */
+-webkit-box-orient: vertical;
+}
+
+.testimonials-section .testimonial-card .author-info { /* Highly specific selector */
+display: flex;
+align-items: center;
+margin-top: auto;
+width: 100%;
+}
+
+.testimonials-section .testimonial-card .author-avatar { /* Highly specific selector */
+width: 60px;
+height: 60px;
+border-radius: 50%;
+object-fit: cover;
+margin-right: 15px;
+border: 2px solid var(--purple-main); /* Changed border color for contrast */
+flex-shrink: 0;
+}
+
+.testimonials-section .testimonial-card .author-details { /* Highly specific selector */
+flex-grow: 1;
+overflow: hidden;
+}
+
+.testimonials-section .testimonial-card .author-details h4 { /* Highly specific selector */
+font-size: 1.2em;
+margin: 0;
+color: var(--dark-text);
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+.testimonials-section .testimonial-card .author-details p { /* Highly specific selector */
+margin: 0;
+font-size: 0.9em;
+color: var(--medium-grey-text);
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+/* "Read More Stories" Button Centering */
+.view-all-testimonials-btn {
+display: block; /* Make it a block element */
+margin: 0 auto; /* Center it horizontally */
+width: fit-content; /* Shrink to content width */
+margin-top: 60px !important; /* Ensure margin top is applied (adjust as needed) */
+}
+
+
+/* ============================================== */
+/* --- Responsive Design (Media Queries) for Testimonials Grid --- */
+/* ============================================== */
+
+@media (max-width: 992px) {
+.testimonials-grid {
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* 2 columns on tablet */
+gap: 25px;
+max-width: 600px; /* Adjust max-width for tablet */
+}
+.testimonials-section .testimonial-card {
+padding: 25px;
+min-height: 300px;
+}
+.testimonials-section .testimonial-card p {
+font-size: 0.9em;
+-webkit-line-clamp: 4;
+}
+.testimonials-section .testimonial-card .author-avatar {
+width: 50px;
+height: 50px;
+}
+.testimonials-section .testimonial-card .author-details h4 {
+font-size: 1em;
+}
+.testimonials-section .testimonial-card .author-details p {
+font-size: 0.85em;
+}
+.view-all-testimonials-btn {
+margin-top: 40px !important;
+}
+}
+
+@media (max-width: 768px) {
+.testimonials-grid {
+grid-template-columns: 1fr; /* 1 column on mobile */
+max-width: 350px; /* Limit width for single column */
+margin-left: auto;
+margin-right: auto;
+gap: 20px;
+}
+.testimonials-section .testimonial-card {
+padding: 20px;
+min-height: 280px;
+}
+.testimonials-section .testimonial-card p {
+font-size: 0.85em;
+margin-bottom: 15px;
+-webkit-line-clamp: 6;
+}
+.testimonials-section .testimonial-card .author-avatar {
+width: 45px;
+height: 45px;
+margin-right: 10px;
+}
+.testimonials-section .testimonial-card .author-details h4 {
+font-size: 0.95em;
+}
+.testimonials-section .testimonial-card .author-details p {
+font-size: 0.8em;
+}
+.view-all-testimonials-btn {
+margin-top: 30px !important;
+}
+}
+
+@media (max-width: 480px) {
+.testimonials-section .testimonial-card {
+padding: 15px;
+min-height: 250px;
+}
+.testimonials-section .testimonial-card p {
+font-size: 0.8em;
+-webkit-line-clamp: 7;
+}
+.testimonials-section .testimonial-card .author-avatar {
+width: 40px;
+height: 40px;
+}
+.testimonials-section .testimonial-card .author-details h4 {
+font-size: 0.9em;
+}
+.testimonials-section .testimonial-card .author-details p {
+font-size: 0.75em;
+}
+.view-all-testimonials-btn {
+margin-top: 20px !important;
+}
+}
+
+/* In css/style.css, REPLACE your ENTIRE existing .video-section and .blog-posts-home blocks with this */
+
+/* In css/style.css, REPLACE your ENTIRE existing .video-section block with this */
+
+/* ============================================== */
+/* --- Video Section (FINAL REVISION for Title & Desktop-Only 16:9) --- */
+/* ============================================== */
+.video-section {
+padding: var(--section-padding-desktop);
+background-color: var(--white-text); /* Changed to white for better title contrast */
+/* If you want a background color, ensure it contrasts with the title */
+overflow: hidden; /* Prevent any overflow issues */
+margin-top: 80px; /* Space from section above */
+}
+
+.video-section .section-title {
+color: var(--primary-color); /* CRUCIAL: Set a strong, visible color like your purple */
+margin-bottom: 50px;
+text-align: center;
+
+}
+
+.video-responsive {
+position: relative;
+height: auto; /* Default to auto height for flexibility */
+overflow: hidden;
+max-width: 900px; /* Limit max width for large screens */
+margin: 0 auto; /* Center the video container */
+background-color: #000; /* Black background for video edges */
+border-radius: 10px; /* Rounded corners for the video container */
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); /* Stronger shadow for video */
+}
+
+.video-responsive iframe {
+width: 100%; /* Fill the container's width */
+height: 4500px; /* Default height for desktop, will be overridden by aspect ratio */
+border: 0;
+display: block; /* Remove any inline spacing issues */
+
+}
+
+
+/* ============================================== */
+/* --- Responsive Design (Media Queries) for Video Section --- */
+/* ============================================== */
+
+@media (min-width: 769px) { /* Apply 16:9 aspect ratio ONLY for desktop/larger tablets */
+.video-responsive {
+padding-bottom: 56.25%; /* 16:9 aspect ratio (height / width = 9 / 16 = 0.5625) */
+height: 0; /* Important for the padding-bottom trick */
+}
+.video-responsive iframe {
+position: absolute; /* Occupy the responsive container */
+top: 0;
+left: 0;
+height: 100%; /* Fill the container's height */
+}
+}
+
+@media (max-width: 992px) {
+.video-section {
+margin-top: 60px; /* Adjust margin for tablet */
+}
+.video-section .section-title {
+font-size: 2.2em;
+margin-bottom: 40px;
+}
+.video-responsive {
+max-width: 700px; /* Adjust max width for tablet */
+}
+}
+
+@media (max-width: 768px) {
+.video-section {
+margin-top: 40px; /* Adjust margin for mobile */
+}
+.video-section .section-title {
+font-size: 2em;
+}
+.video-responsive {
+max-width: 100%; /* Allow full width on mobile */
+border-radius: 0; /* Remove rounded corners on small screens */
+padding-bottom: 0; /* Remove aspect ratio padding on mobile */
+height: 250px; /* Set a fixed height for mobile video */
+}
+.video-responsive iframe {
+position: static; /* Remove absolute positioning on mobile */
+height: 100%; /* Fill the fixed height */
+}
+}
+
+@media (max-width: 480px) {
+.video-responsive {
+height: 200px; /* Smaller fixed height for very small mobile */
+}
+}
+
+/* ============================================== */
+/* --- Blog Posts Home Section (REVISED for 16:9 Thumbnails & Text Fit) --- */
+/* ============================================== */
+.blog-posts-home {
+padding: var(--section-padding-desktop);
+background-color: var(--white-text); /* Ensure a solid background */
+}
+
+.blog-posts-home .section-title {
+margin-bottom: 60px;
+}
+
+.blog-posts-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* 3 columns on desktop */
+gap: 30px;
+margin-top: 40px;
+justify-content: center; /* Center grid items if they don't fill the row */
+max-width: 1100px; /* Limit width of the grid for better aesthetics */
+margin-left: auto;
+margin-right: auto;
+}
+
+.blog-post-card {
+background-color: var(--light-grey-bg);
+border-radius: 10px;
+overflow: hidden; /* Ensures image and content stay within bounds */
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+display: flex;
+flex-direction: column;
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.blog-post-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.blog-post-thumbnail { /* New wrapper for 16:9 image aspect ratio */
+position: relative;
+padding-bottom: 56.25%; /* 16:9 aspect ratio */
+height: 0;
+overflow: hidden;
+background-color: var(--border-color); /* Placeholder background */
+}
+
+.blog-post-thumbnail img {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+object-fit: cover; /* Ensures image covers the area without distortion */
+display: block;
+}
+
+.blog-post-info {
+padding: 25px; /* Padding inside the card content area */
+display: flex;
+flex-direction: column;
+flex-grow: 1; /* Allows info section to take available height */
+}
+
+.blog-post-info h3 {
+font-size: 1.5em;
+color: var(--purple-main);
+margin-bottom: 10px;
+line-height: 1.3;
+overflow: hidden; /* For text overflow */
+text-overflow: ellipsis;
+display: -webkit-box;
+-webkit-line-clamp: 2; /* Limit title to 2 lines */
+-webkit-box-orient: vertical;
+}
+
+.blog-post-meta {
+font-size: 0.85em;
+color: var(--light-grey-text);
+margin-bottom: 15px;
+display: flex;
+flex-wrap: wrap; /* Allow meta items to wrap */
+gap: 10px; /* Space between meta items */
+}
+
+.blog-post-meta span {
+display: inline-flex;
+align-items: center;
+gap: 5px;
+}
+
+.blog-post-meta i {
+color: var(--green-main); /* Icon color */
+}
+
+.blog-post-info p {
+font-size: 0.95em;
+color: var(--medium-grey-text);
+line-height: 1.6;
+margin-bottom: 20px;
+flex-grow: 1; /* Allow paragraph to take available height */
+overflow: hidden; /* For text overflow */
+text-overflow: ellipsis;
+display: -webkit-box;
+-webkit-line-clamp: 3; /* Limit paragraph to 3 lines */
+-webkit-box-orient: vertical;
+}
+
+.blog-post-info .read-more {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+color: var(--green-main);
+font-weight: 600;
+text-decoration: none;
+transition: color 0.3s ease, transform 0.3s ease;
+margin-top: auto; /* Pushes button to the bottom of the card */
+}
+
+.blog-post-info .read-more:hover {
+color: var(--purple-main);
+transform: translateX(5px);
+}
+
+
+/* ============================================== */
+/* --- Responsive Design (Media Queries) for Video & Blog Sections --- */
+/* ============================================== */
+
+@media (max-width: 992px) {
+.video-section .section-title {
+font-size: 2.2em;
+margin-bottom: 40px;
+}
+.video-responsive {
+max-width: 700px; /* Adjust max width for tablet */
+}
+
+.blog-posts-grid {
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* 2 columns on tablet */
+gap: 25px;
+max-width: 600px; /* Adjust max-width for tablet */
+}
+.blog-post-info {
+padding: 20px;
+}
+.blog-post-info h3 {
+font-size: 1.3em;
+-webkit-line-clamp: 3; /* Adjust line clamp for tablet */
+}
+.blog-post-meta {
+font-size: 0.8em;
+}
+.blog-post-info p {
+font-size: 0.9em;
+-webkit-line-clamp: 4; /* Adjust line clamp for tablet */
+}
+}
+
+@media (max-width: 768px) {
+.video-section .section-title {
+font-size: 2em;
+}
+.video-responsive {
+max-width: 100%; /* Allow full width on mobile */
+border-radius: 0; /* Remove rounded corners on small screens */
+}
+
+.blog-posts-grid {
+grid-template-columns: 1fr; /* 1 column on mobile */
+max-width: 350px; /* Limit width for single column */
+margin-left: auto;
+margin-right: auto;
+gap: 20px;
+}
+.blog-post-info {
+padding: 15px;
+}
+.blog-post-info h3 {
+font-size: 1.2em;
+-webkit-line-clamp: 4; /* Adjust line clamp for mobile */
+}
+.blog-post-meta {
+font-size: 0.75em;
+}
+.blog-post-info p {
+font-size: 0.85em;
+-webkit-line-clamp: 5; /* Adjust line clamp for mobile */
+}
+}
+
+@media (max-width: 480px) {
+.blog-post-info {
+padding: 10px;
+}
+.blog-post-info h3 {
+font-size: 1.1em;
+-webkit-line-clamp: 5;
+}
+.blog-post-info p {
+font-size: 0.8em;
+-webkit-line-clamp: 6;
+}
+.blog-post-meta {
+font-size: 0.7em;
+}
+}
+
+/* --- About Us Page --- */
+.about-us-hero {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://placehold.co/1920x400/27AE60/FFFFFF?text=About+Us') no-repeat center center/cover;
+    height: 40vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white-text);
+    text-align: center;
+}
+.about-us-hero h1 {
+    font-size: 3.5em;
+    color: var(--white-text);
+    text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.about-content-section {
+    background-color: var(--white-text);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.about-intro, .vision-mission-values, .team-section {
+    margin-bottom: 60px;
+}
+
+.about-intro {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: center;
+}
+
+.about-intro img {
+    max-width: 450px;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.about-intro > div {
+    flex: 1 1 500px;
+}
+
+.vision-mission-values {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.vmv-card {
+    background-color: var(--light-grey-bg);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    text-align: center;
+    border-top: 4px solid var(--blue-main);
+}
+.vmv-card:nth-child(1) { border-color: var(--blue-main); }
+.vmv-card:nth-child(2) { border-color: var(--green-main); }
+.vmv-card:nth-child(3) { border-color: var(--purple-main); }
+
+.vmv-card h3 {
+    font-size: 1.6em;
+    color: var(--dark-text);
+    margin-bottom: 15px;
+}
+.vmv-card h3::before {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    display: block;
+    font-size: 2em;
+    margin-bottom: 10px;
+    color: var(--purple-main);
+}
+.vmv-card:nth-child(1) h3::before { content: "\f06e"; color: var(--blue-main);} /* Vision Eye */
+.vmv-card:nth-child(2) h3::before { content: "\f0a9"; color: var(--green-main);} /* Mission Flag */
+.vmv-card:nth-child(3) h3::before { content: "\f530"; color: var(--purple-main);} /* Values Handshake */
+
+
+.core-values-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+.core-values-list li {
+    background-color: var(--blue-main);
+    color: var(--white-text);
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 0.9em;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.team-member-card {
+    background-color: var(--light-grey-bg);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.team-member-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.team-member-card img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 3px solid var(--purple-main);
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.team-member-card h4 {
+    font-size: 1.4em;
+    margin-bottom: 5px;
+    color: var(--dark-text);
+}
+
+.team-member-card p {
+    font-size: 0.9em;
+    color: var(--medium-grey-text);
+    margin-bottom: 0;
+}
+
+/* --- Programs Page --- */
+.programs-hero {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://placehold.co/1920x400/3498DB/FFFFFF?text=Our+Programs') no-repeat center center/cover;
+    height: 40vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white-text);
+    text-align: center;
+}
+.programs-hero h1 {
+    font-size: 3.5em;
+    color: var(--white-text);
+    text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.program-section-wrapper {
+    background-color: var(--white-text);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.program-category {
+    margin-bottom: 100px;
+    padding: 50px 0;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    overflow: hidden; /* For background image */
+    transition: transform 0.3s ease;
+}
+.program-category:hover {
+    transform: translateY(-5px);
+}
+
+.program-category h3 {
+    font-size: 2.2em;
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--white-text);
+    text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    position: relative;
+}
+.program-category h3 .icon {
+    margin-right: 15px;
+    font-size: 1em;
+}
+.program-category h3::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--white-text);
+    margin: 15px auto 0;
+    border-radius: 2px;
+}
+
+
+/* Specific Program Styles */
+.program-capacity {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://placehold.co/1200x500/6F2DBD/FFFFFF?text=Capacity+Building') no-repeat center center/cover;
+    background-color: var(--purple-main);
+}
+.program-capacity h3 { color: var(--white-text); }
+.program-capacity .program-content p { color: var(--light-grey-bg); }
+.program-capacity .program-grid img { border: 3px solid var(--purple-light); }
+
+.program-health {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://placehold.co/1200x500/27AE60/FFFFFF?text=Health+Awareness') no-repeat center center/cover;
+    background-color: var(--green-main);
+}
+.program-health h3 { color: var(--white-text); }
+.program-health .program-content p { color: var(--light-grey-bg); }
+.program-health .program-grid img { border: 3px solid var(--green-light); }
+
+
+.program-counseling {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://placehold.co/1200x500/3498DB/FFFFFF?text=Counseling+Guidance') no-repeat center center/cover;
+    background-color: var(--blue-main);
+}
+.program-counseling h3 { color: var(--white-text); }
+.program-counseling .program-content p { color: var(--light-grey-bg); }
+.program-counseling .program-grid img { border: 3px solid var(--blue-light); }
+
+.program-school {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://placehold.co/1200x500/8E44AD/FFFFFF?text=School+Clubs') no-repeat center center/cover;
+    background-color: var(--purple-light);
+}
+.program-school h3 { color: var(--white-text); }
+.program-school .program-content p { color: var(--light-grey-bg); }
+.program-school .program-grid img { border: 3px solid var(--purple-main); }
+
+
+.program-community {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://placehold.co/1200x500/2ECC71/FFFFFF?text=Community+Engagement') no-repeat center center/cover;
+    background-color: var(--green-light);
+}
+.program-community h3 { color: var(--white-text); }
+.program-community .program-content p { color: var(--light-grey-bg); }
+.program-community .program-grid img { border: 3px solid var(--green-main); }
+
+
+.program-content {
+    padding: 0 40px;
+    color: var(--white-text);
+    text-align: center;
+}
+.program-content p {
+    max-width: 800px;
+    margin: 0 auto 30px;
+    font-size: 1.1em;
+}
+
+.program-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.program-grid-item {
+    background-color: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: transform 0.3s ease;
+}
+.program-grid-item:hover {
+    transform: scale(1.03);
+}
+
+.program-grid-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.program-grid-item .info {
+    padding: 20px;
+    color: var(--white-text);
+}
+
+.program-grid-item .info h4 {
+    font-size: 1.3em;
+    margin-bottom: 10px;
+    color: var(--white-text);
+}
+
+.program-grid-item .info p {
+    font-size: 0.9em;
+    margin-bottom: 0;
+    color: var(--light-grey-bg);
+}
+
+/* Logos for School Clubs */
+.school-logos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+.school-logos img {
+    max-width: 120px;
+    height: auto;
+    background-color: var(--white-text);
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease;
+}
+.school-logos img:hover {
+    transform: scale(1.05);
+}
+
+/* --- Impact Page --- */
+.impact-hero {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://placehold.co/1920x400/6F2DBD/FFFFFF?text=Our+Impact') no-repeat center center/cover;
+    height: 40vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white-text);
+    text-align: center;
+}
+.impact-hero h1 {
+    font-size: 3.5em;
+    color: var(--white-text);
+    text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.impact-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+    text-align: center;
+}
+
+.impact-stat-card {
+    background-color: var(--white-text);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    border-bottom: 5px solid var(--green-main);
+    transition: transform 0.3s ease;
+}
+.impact-stat-card:hover {
+    transform: translateY(-8px);
+}
+
+.impact-stat-card .number {
+    font-family: 'Poppins', sans-serif;
+    font-size: 3.5em;
+    font-weight: 700;
+    color: var(--purple-main);
+    margin-bottom: 5px;
+    display: block;
+}
+
+.impact-stat-card p {
+    font-size: 1.2em;
+    color: var(--medium-grey-text);
+    margin-bottom: 0;
+}
+
+.impact-map-section {
+    background-color: var(--blue-light);
+    padding: 80px 0;
+    text-align: center;
+}
+.impact-map-section h2 {
+    color: var(--white-text);
+    margin-bottom: 40px;
+}
+.impact-map-embed {
+    max-width: 900px;
+    margin: 0 auto;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    border: 1px solid var(--border-color);
+}
+.impact-map-embed iframe {
+    width: 100%;
+    height: 450px;
+    border: 0;
+}
+
+.photo-albums-section {
+    background-color: var(--light-grey-bg);
+}
+.photo-album-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+.photo-album-card {
+    background-color: var(--white-text);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+.photo-album-card:hover {
+    transform: translateY(-8px);
+}
+.photo-album-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+.photo-album-card .info {
+    padding: 20px;
+    text-align: center;
+}
+.photo-album-card .info h4 {
+    font-size: 1.4em;
+    color: var(--dark-text);
+    margin-bottom: 10px;
+}
+.photo-album-card .info a {
+    color: var(--green-main);
+    font-weight: 600;
+}
+
+/* --- Join Us / Volunteer Page --- */
+.join-us-hero {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://placehold.co/1920x400/27AE60/FFFFFF?text=Join+Our+Team') no-repeat center center/cover;
+    height: 40vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white-text);
+    text-align: center;
+}
+.join-us-hero h1 {
+    font-size: 3.5em;
+    color: var(--white-text);
+    text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.join-form-section {
+    background-color: var(--white-text);
+}
+
+.join-intro {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 50px;
+}
+.join-intro p {
+    font-size: 1.1em;
+    color: var(--medium-grey-text);
+}
+
+.volunteer-form-container {
+    background-color: var(--light-grey-bg);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    max-width: 700px;
+    margin: 0 auto;
+    border-top: 5px solid var(--purple-main);
+}
+
+.volunteer-form-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--dark-text);
+}
+
+.volunteer-form-container input[type="text"],
+.volunteer-form-container input[type="email"],
+.volunteer-form-container input[type="number"],
+.volunteer-form-container textarea,
+.volunteer-form-container select {
+    width: calc(100% - 24px); /* Account for padding + border */
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+    background-color: var(--white-text);
+    color: var(--dark-text);
+    border-radius: 8px;
+    font-size: 1em;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.volunteer-form-container input:focus,
+.volunteer-form-container textarea:focus,
+.volunteer-form-container select:focus {
+    border-color: var(--purple-main);
+    box-shadow: 0 0 0 3px rgba(111, 45, 189, 0.2);
+}
+
+.volunteer-form-container textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.volunteer-form-container button[type="submit"] {
+    width: 100%;
+    background-color: var(--green-main);
+    color: var(--white-text);
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.volunteer-form-container button[type="submit"]:hover {
+    background-color: var(--green-light);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* In css/style.css, find the .download-brochure-section styles and replace/update them with this */
+
+/* ============================================== */
+/* --- Download Volunteer Brochure Section (Revised for Mobile) --- */
+/* ============================================== */
+/* In css/style.css, REPLACE your ENTIRE existing .download-brochure-section block with this */
+
+/* ============================================== */
+/* --- Download Volunteer Brochure Section (REVISED for Centering) --- */
+/* ============================================== */
+.download-brochure-section {
+padding: 60px 0; /* Default padding for desktop */
+background-color: var(--light-grey-bg); /* Assuming this background */
+}
+
+/* The container for the question and the button */
+.download-brochure {
+display: flex;
+flex-direction: column;
+align-items: center; /* Horizontally centers flex items (text and button) */
+gap: 20px; /* Space between paragraph and button */
+padding: 30px; /* Inner padding for the brochure box */
+border-radius: 10px;
+background-color: var(--white-text);
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+max-width: 600px; /* Limit width for better appearance (adjust as needed) */
+margin: 0 auto; /* CRUCIAL: Centers the entire .download-brochure block */
+box-sizing: border-box; /* Include padding in width */
+}
+
+.brochure-question {
+font-size: 1.5em; /* Default font size for desktop */
+color: var(--black-text);
+margin-bottom: 0; /* Reset margin as gap handles spacing */
+font-weight: 500;
+text-align: center; /* Ensure text is centered within its own space */
+}
+
+.download-brochure-btn {
+/* Inherits .btn .btn-tertiary styles (assuming you updated HTML to btn-tertiary) */
+display: inline-flex; /* Keep as inline-flex for icon alignment */
+align-items: center;
+justify-content: center; /* Center content within the button */
+gap: 10px;
+padding: 15px 40px;
+font-size: 1.1em;
+border: 2px solid var(--purple-main);
+background-color: var(--white-text);
+color: var(--purple-main);
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+/* margin: 0 auto; REMOVED from here, as the parent flex container handles centering */
+max-width: fit-content; /* Allow it to shrink to its content size */
+box-sizing: border-box; /* Ensure padding is included in width */
+white-space: nowrap; /* Prevent text wrapping on desktop */
+text-overflow: ellipsis; /* Add ellipsis if text is too long */
+overflow: hidden; /* Hide overflowing text */
+}
+
+.download-brochure-btn:hover {
+background-color: var(--purple-main);
+color: var(--white-text);
+border-color: var(--purple-main); /* Ensure border also changes color */
+transform: translateY(-3px);
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.download-brochure-btn:hover .btn-icon {
+filter: invert(100%); /* Makes a dark icon white on hover */
+}
+
+.download-brochure-btn .btn-icon {
+width: 24px;
+height: 24px;
+/* If your icon is blue and needs to remain blue, remove filter: invert(100%); from hover state */
+/* If your icon is dark and needs to be purple, use: filter: invert(30%) sepia(100%) saturate(2000%) hue-rotate(250deg) brightness(80%); */
+}
+
+
+/* --- Responsive Adjustments for Download Brochure Section --- */
+@media (max-width: 992px) {
+.download-brochure-section {
+padding: 50px 0;
+}
+.download-brochure {
+padding: 25px;
+max-width: 500px;
+}
+.brochure-question {
+font-size: 1.3em;
+}
+.download-brochure-btn {
+padding: 12px 30px;
+font-size: 1em;
+}
+.download-brochure-btn .btn-icon {
+width: 20px;
+height: 20px;
+}
+}
+
+@media (max-width: 768px) {
+.download-brochure-section {
+padding: 40px 0;
+}
+.download-brochure {
+padding: 20px;
+max-width: calc(100% - 40px); /* Adjust max-width for smaller screens */
+}
+.brochure-question {
+font-size: 1.1em;
+}
+.download-brochure-btn {
+/* Make it a block-like element on mobile to take more width */
+display: flex; /* Keep flex for icon alignment */
+flex-direction: row; /* Ensure icon and text are side-by-side */
+justify-content: center; /* Center content within the button */
+width: calc(100% - 40px); /* Take almost full width of container, respecting padding */
+max-width: 350px; /* Limit max width for readability on larger mobile screens */
+padding: 10px 25px;
+font-size: 0.95em;
+margin: 0 auto; /* Crucial for centering the block-level button */
+white-space: normal; /* Allow text to wrap on mobile if needed */
+text-align: center; /* Ensure text is centered within the button if it wraps */
+}
+}
+
+@media (max-width: 480px) {
+.download-brochure {
+padding: 15px;
+}
+.brochure-question {
+font-size: 1em;
+}
+.download-brochure-btn {
+font-size: 0.9em;
+padding: 8px 20px;
+max-width: 280px; /* Further limit max width for very small screens */
+}
+.download-brochure-btn .btn-icon {
+width: 18px;
+height: 18px;
+}
+}
+
+/* --- Responsive Adjustments for Download Brochure Section --- */
+@media (max-width: 992px) {
+.download-brochure-section {
+padding: 50px 0;
+}
+.brochure-question {
+font-size: 1.3em;
+margin-bottom: 25px;
+}
+.download-brochure-btn {
+padding: 12px 30px;
+font-size: 1em;
+}
+.download-brochure-btn .btn-icon {
+width: 20px; /* Corrected icon width */
+height: 20px;
+}
+}
+
+@media (max-width: 768px) {
+.download-brochure-section {
+padding: 40px 0;
+}
+.brochure-question {
+font-size: 1.1em;
+margin-bottom: 20px;
+}
+.download-brochure-btn {
+/* Make it a block element on mobile to take full width and center with auto margins */
+display: flex; /* Keep flex for icon alignment */
+flex-direction: row; /* Ensure icon and text are side-by-side */
+justify-content: center; /* Center content within the button */
+width: calc(100% - 40px); /* Take almost full width of container, respecting padding */
+max-width: 350px; /* Limit max width for readability on larger mobile screens */
+padding: 10px 25px;
+font-size: 0.95em;
+margin: 0 auto; /* Crucial for centering the block-level button */
+white-space: normal; /* Allow text to wrap on mobile if needed */
+text-align: center; /* Ensure text is centered within the button if it wraps */
+}
+}
+
+@media (max-width: 480px) {
+.brochure-question {
+font-size: 1em;
+}
+.download-brochure-btn {
+font-size: 0.9em;
+padding: 8px 20px;
+max-width: 280px; /* Further limit max width for very small screens */
+}
+.download-brochure-btn .btn-icon {
+width: 18px; /* CORRECTED: This was the issue, setting it to a reasonable size */
+height: 18px;
+}
+}
+/* --- Blog / Resources Page --- */
+.blog-hero {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://placehold.co/1920x400/3498DB/FFFFFF?text=Blog+Resources') no-repeat center center/cover;
+    height: 40vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white-text);
+    text-align: center;
+}
+.blog-hero h1 {
+    font-size: 3.5em;
+    color: var(--white-text);
+    text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.blog-posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.blog-post-card {
+    background-color: var(--white-text);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+.blog-post-card:hover {
+    transform: translateY(-8px);
+}
+.blog-post-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+.blog-post-info {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+.blog-post-info h3 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    color: var(--dark-text);
+}
+.blog-post-meta {
+    font-size: 0.85em;
+    color: var(--medium-grey-text);
+    margin-bottom: 15px;
+}
+.blog-post-meta span {
+    margin-right: 15px;
+}
+.blog-post-info p {
+    font-size: 0.95em;
+    color: var(--medium-grey-text);
+    margin-bottom: 15px;
+    flex-grow: 1;
+}
+.blog-post-info .read-more {
+    color: var(--green-main);
+    font-weight: 600;
+    margin-top: auto; /* Pushes to bottom */
+}
+
+.resource-downloads {
+    margin-top: 80px;
+    text-align: center;
+}
+.resource-downloads h3 {
+    font-size: 2em;
+    margin-bottom: 30px;
+    color: var(--purple-main);
+}
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+.resource-card {
+    background-color: var(--white-text);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    text-align: center;
+    border-top: 4px solid var(--blue-main);
+    transition: transform 0.3s ease;
+}
+.resource-card:hover {
+    transform: translateY(-8px);
+}
+.resource-card .icon {
+    font-size: 3em;
+    color: var(--blue-main);
+    margin-bottom: 15px;
+}
+.resource-card h4 {
+    font-size: 1.4em;
+    color: var(--dark-text);
+    margin-bottom: 10px;
+}
+.resource-card a {
+    color: var(--green-main);
+    font-weight: 600;
+}
+
+/* --- Donate / Support Page --- */
+.donate-hero {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://placehold.co/1920x400/6F2DBD/FFFFFF?text=Support+Our+Cause') no-repeat center center/cover;
+    height: 40vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white-text);
+    text-align: center;
+}
+.donate-hero h1 {
+    font-size: 3.5em;
+    color: var(--white-text);
+    text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.donate-intro {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto 50px;
+}
+.donate-intro p {
+    font-size: 1.1em;
+    color: var(--medium-grey-text);
+}
+.how-donations-help-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+.help-item-card {
+    background-color: var(--white-text);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    text-align: center;
+    border-left: 4px solid var(--green-main);
+    transition: transform 0.3s ease;
+}
+.help-item-card:hover {
+    transform: translateY(-8px);
+}
+.help-item-card .icon {
+    font-size: 2.5em;
+    color: var(--green-main);
+    margin-bottom: 15px;
+}
+.help-item-card h4 {
+    font-size: 1.3em;
+    color: var(--dark-text);
+    margin-bottom: 10px;
+}
+.help-item-card p {
+    font-size: 0.9em;
+    color: var(--medium-grey-text);
+    margin-bottom: 0;
+}
+
+.payment-options {
+    text-align: center;
+    margin-top: 80px;
+}
+.payment-options h3 {
+    font-size: 2em;
+    margin-bottom: 30px;
+    color: var(--purple-main);
+}
+.payment-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+.payment-buttons a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--blue-main);
+    color: var(--white-text);
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.payment-buttons a.mobile-money { background-color: #55acee; }
+.payment-buttons a.flutterwave { background-color: #FF7F50; }
+.payment-buttons a.paypal { background-color: #0070BA; }
+
+.payment-buttons a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    filter: brightness(1.1);
+}
+.payment-buttons a .icon {
+    font-size: 1.3em;
+}
+
+.donor-thank-you-video {
+    margin-top: 80px;
+    text-align: center;
+}
+.donor-thank-you-video h3 {
+    font-size: 2em;
+    margin-bottom: 30px;
+    color: var(--green-main);
+}
+
+
+/* --- Contact Us Page --- */
+.contact-hero {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://placehold.co/1920x400/3498DB/FFFFFF?text=Contact+Us') no-repeat center center/cover;
+    height: 40vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white-text);
+    text-align: center;
+}
+.contact-hero h1 {
+    font-size: 3.5em;
+    color: var(--white-text);
+    text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.contact-content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 50px;
+    margin-top: 50px;
+}
+
+.contact-form-container {
+    background-color: var(--white-text);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border-top: 5px solid var(--purple-main);
+}
+
+.contact-form-container h3 {
+    font-size: 1.8em;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.contact-form-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--dark-text);
+}
+
+.contact-form-container input[type="text"],
+.contact-form-container input[type="email"],
+.contact-form-container input[type="tel"],
+.contact-form-container textarea {
+    width: calc(100% - 24px);
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+    background-color: var(--light-grey-bg);
+    color: var(--dark-text);
+    border-radius: 8px;
+    font-size: 1em;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-form-container input:focus,
+.contact-form-container textarea:focus {
+    border-color: var(--purple-main);
+    box-shadow: 0 0 0 3px rgba(111, 45, 189, 0.2);
+}
+
+.contact-form-container textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.contact-form-container button {
+    width: 100%;
+    background-color: var(--green-main);
+    color: var(--white-text);
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.contact-form-container button:hover {
+    background-color: var(--green-light);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.contact-info-map-social {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+.contact-details-card {
+    background-color: var(--white-text);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    border-top: 5px solid var(--blue-main);
+}
+.contact-details-card h3 {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    color: var(--dark-text);
+}
+.contact-details-card p {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    color: var(--medium-grey-text);
+}
+.contact-details-card p i {
+    font-size: 1.3em;
+    margin-right: 15px;
+    color: var(--blue-main);
+}
+
+.contact-map-embed {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    border: 1px solid var(--border-color);
+}
+.contact-map-embed iframe {
+    width: 100%;
+    height: 300px;
+    border: 0;
+}
+
+.social-links {
+    text-align: center;
+    margin-top: 30px;
+}
+.social-links a {
+    font-size: 2.2em;
+    color: var(--purple-main);
+    margin: 0 15px;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+.social-links a:hover {
+    color: var(--green-main);
+    transform: scale(1.1);
+}
+
+/* --- Footer --- */
+.main-footer {
+    background-color: var(--dark-text);
+    color: var(--white-text);
+    padding: 60px 0 20px 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.9em;
+}
+
+.main-footer .container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+.footer-col {
+    flex: 1 1 220px;
+    min-width: 180px;
+    text-align: left;
+}
+
+.footer-col.about-col {
+    flex: 1 1 300px;
+}
+
+.footer-col h4 {
+    font-size: 1.3em;
+    margin-bottom: 25px;
+    color: var(--green-main);
+}
+
+.footer-col p, .footer-col ul li {
+    font-size: 0.9em;
+    line-height: 1.8;
+    color: var(--light-grey-bg);
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+    color: var(--light-grey-bg);
+    font-size: 0.95em;
+}
+
+.footer-col ul li a:hover {
+    color: var(--green-main);
+}
+
+.footer-social-links {
+    margin-top: 20px;
+    display: flex;
+    gap: 20px;
+}
+
+.footer-social-links a {
+    font-size: 1.6em;
+    color: var(--light-grey-bg);
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.footer-social-links a:hover {
+    color: var(--green-main);
+    transform: translateY(-3px);
+}
+.footer-newsletter input {
+    width: calc(100% - 24px);
+    padding: 10px;
+    border: 1px solid var(--medium-grey-text);
+    border-radius: 5px;
+    background-color: #444;
+    color: var(--white-text);
+    margin-bottom: 10px;
+}
+.footer-newsletter button {
+    width: 100%;
+    background-color: var(--purple-main);
+    color: var(--white-text);
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.footer-newsletter button:hover {
+    background-color: var(--purple-light);
+}
+
+
+.footer-bottom-text {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 20px;
+    text-align: center;
+    font-size: 0.8em;
+    color: var(--medium-grey-text);
+    margin-top: 40px;
+}
+
+/* --- Animations --- */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.animate-on-scroll.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Counter animation */
+.count-up {
+    opacity: 0;
+    transition: opacity 0.5s ease-in;
+}
+.count-up.in-view {
+    opacity: 1;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 992px) {
+    .main-nav { display: none; }
+    .hamburger-menu { display: flex; }
+
+    .hero-content h1 { font-size: 3em; }
+    .hero-content .tagline { font-size: 1.4em; }
+    .hero-section { height: 70vh; }
+
+    .section-title { font-size: 2.2em; margin-bottom: 40px; }
+
+    .icon-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+    .testimonial-card { flex: 0 0 90%; margin: 0 auto 20px auto; } /* Adjust for mobile carousel */
+
+    .about-intro { flex-direction: column; text-align: center; }
+    .about-intro img { max-width: 80%; margin-bottom: 30px; }
+    .vmv-card { margin-bottom: 20px; }
+
+    .program-category h3 { font-size: 1.8em; }
+    .program-content p { font-size: 1em; }
+
+    .impact-stats-grid, .photo-album-grid, .blog-posts-grid, .resource-grid, .how-donations-help-grid, .contact-content-grid {
+        grid-template-columns: 1fr;
+    }
+    .impact-map-embed iframe { height: 350px; }
+
+    .volunteer-form-container, .contact-form-container {
+        padding: 30px;
+        margin: 0 20px;
+    }
+    .payment-buttons { flex-direction: column; align-items: center; }
+
+    .footer-col { flex: 1 1 100%; text-align: center; }
+    .footer-col ul, .footer-social-links { justify-content: center; }
+    .footer-newsletter input, .footer-newsletter button { max-width: 300px; margin-left: auto; margin-right: auto; }
+}
+
+@media (max-width: 768px) {
+    .hero-section { height: 60vh; }
+    .hero-content h1 { font-size: 2.5em; }
+    .hero-content .tagline { font-size: 1.2em; }
+    .hero-buttons { flex-direction: column; align-items: center; }
+    .btn { width: 80%; max-width: 300px; }
+    .featured-icons-section { margin-top: -60px; padding: 40px 0; }
+    .icon-grid { gap: 20px; }
+    .icon-item { padding: 20px; }
+    .icon-item .icon { font-size: 3em; }
+    .icon-item h3 { font-size: 1.3em; }
+
+    .video-container { height: auto; padding-bottom: 75%;  } /* Adjust for mobile video */
+
+    .about-us-hero h1, .programs-hero h1, .impact-hero h1, .join-us-hero h1, .blog-hero h1, .donate-hero h1, .contact-hero h1 {
+        font-size: 2.5em;
+    }
+    .program-category { padding: 30px 0; }
+    .program-category h3 { font-size: 1.6em; }
+    .program-content p { font-size: 0.95em; }
+
+    .impact-map-embed iframe { height: 280px; }
+    .impact-stat-card .number { font-size: 3em; }
+    .impact-stat-card p { font-size: 1.1em; }
+
+    .join-intro p, .donate-intro p { font-size: 1em; }
+    .volunteer-form-container, .contact-form-container { padding: 25px; }
+
+    .blog-post-info h3 { font-size: 1.3em; }
+    .blog-post-info p { font-size: 0.9em; }
+
+    .payment-buttons a { padding: 10px 20px; font-size: 0.9em; }
+}
+
+@media (max-width: 480px) {
+    .hero-section { height: 50vh; }
+    .hero-content h1 { font-size: 2em; }
+    .hero-content .tagline { font-size: 1em; }
+    .main-header .container { padding: 0 15px; }
+    .logo { font-size: 1.5em; }
+    .logo img { height: 35px; }
+    .section-padding { padding: 50px 0; }
+    .section-title { font-size: 1.8em; margin-bottom: 30px; }
+
+    .featured-icons-section { margin-top: -40px; padding: 30px 0; }
+    .icon-item { padding: 15px; }
+    .icon-item .icon { font-size: 2.5em; }
+    .icon-item h3 { font-size: 1.2em; }
+
+    .testimonial-card { flex: 0 0 100%; margin: 0 10px 20px 10px; }
+
+    .about-us-hero h1, .programs-hero h1, .impact-hero h1, .join-us-hero h1, .blog-hero h1, .donate-hero h1, .contact-hero h1 {
+        font-size: 2.2em;
+    }
+    .program-category h3 { font-size: 1.4em; }
+    .program-content p { font-size: 0.9em; }
+    .program-grid-item img { height: 180px; }
+
+    .impact-stat-card { padding: 20px; }
+    .impact-stat-card .number { font-size: 2.8em; }
+
+    .volunteer-form-container, .contact-form-container {
+        padding: 20px;
+        margin: 0 10px;
+    }
+    .volunteer-form-container input, .contact-form-container input,
+    .volunteer-form-container textarea, .contact-form-container textarea,
+    .volunteer-form-container select, .contact-form-container button {
+        font-size: 0.9em;
+        padding: 10px;
+    }
+    .contact-details-card { padding: 20px; }
+    .contact-details-card p { font-size: 1em; }
+    .social-links a { font-size: 1.8em; margin: 0 10px; }
+}
+
+/* --- Wall of Fame: Featured Projects --- */
+#wall-of-fame {
+background-color: var(--white-text); /* Or choose another background if preferred for this section */
+padding: var(--section-padding); /* Using your general section padding */
+}
+
+#wall-of-fame h2 {
+color: var(--purple-main);
+font-size: 2.8em; /* Matching your section-title font size */
+text-align: center;
+margin-bottom: 60px;
+position: relative;
+padding-bottom: 15px;
+padding-top: 80px;
+}
+
+#wall-of-fame h2::after {
+content: '';
+position: absolute;
+left: 50%;
+bottom: 0;
+transform: translateX(-50%);
+width: 80px;
+height: 4px;
+background-color: var(--green-main);
+border-radius: 2px;
+}
+
+#wall-of-fame p {
+text-align: center;
+max-width: 900px;
+margin: 0 auto 40px; /* Adjust margin-bottom for intro text */
+color: var(--medium-grey-text);
+font-size: 1.1em; /* Make intro text slightly larger */
+}
+
+.projects-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 25px;
+margin-top: 30px;
+}
+
+.project-card {
+background-color: var(--light-grey-bg);
+padding: 20px;
+border-radius: 8px;
+box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+text-align: left;
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+display: flex;
+flex-direction: column;
+}
+
+.project-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.project-card img {
+width: 100%;
+height: 200px; /* Fixed height for consistency */
+object-fit: cover;
+border-radius: 5px;
+margin-bottom: 15px;
+}
+
+.project-card h3 {
+color: var(--purple-main); /* Using your --purple-main */
+font-size: 1.5em;
+margin-bottom: 10px;
+}
+
+.project-card p {
+color: var(--medium-grey-text);
+font-size: 0.95em;
+line-height: 1.5;
+flex-grow: 1; /* Allows text to take up available space */
+margin-bottom: 15px; /* Space before the button */
+}
+
+.learn-more-btn-small {
+background-color: var(--green-main); /* Using your --green-main */
+color: var(--white-text);
+padding: 8px 18px;
+border-radius: 5px;
+text-decoration: none;
+font-weight: bold;
+font-size: 0.9em;
+transition: background-color 0.3s ease;
+display: inline-block; /* Ensures it acts like a button */
+align-self: flex-start; /* Aligns button to the left within the flex column */
+}
+
+.learn-more-btn-small:hover {
+background-color: var(--green-light); /* Using your --green-light */
+}
+
+/* Ensure the main "See All Featured Projects" button uses your existing .btn styles */
+#wall-of-fame .learn-more-btn {
+margin-top: 50px; /* Space above the button */
+display: block; /* Make it block to center with text-align */
+width: fit-content; /* Shrink to content width */
+margin-left: auto;
+margin-right: auto;
+/* Apply existing btn-secondary styles from your CSS for consistency */
+background-color: var(--green-main);
+color: var(--white-text);
+padding: 12px 28px;
+border-radius: 50px; /* Pill shape */
+font-weight: 600;
+font-size: 1em;
+cursor: pointer;
+border: none;
+transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+white-space: nowrap;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+#wall-of-fame .learn-more-btn:hover {
+background-color: var(--green-light);
+transform: translateY(-3px);
+box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+.projects-grid {
+grid-template-columns: 1fr; /* Stack cards on very small screens */
+}
+
+.project-card {
+padding: 15px;
+}
+
+.project-card img {
+height: 180px;
+}
+
+#wall-of-fame h2 {
+font-size: 2.2em;
+margin-bottom: 40px;
+}
+
+#wall-of-fame p {
+font-size: 1em;
+margin-bottom: 30px;
+}
+}
+
+@media (max-width: 480px) {
+.project-card img {
+height: 150px;
+}
+
+.project-card h3 {
+font-size: 1.3em;
+}
+
+.project-card p {
+font-size: 0.9em;
+}
+
+.learn-more-btn-small {
+padding: 6px 12px;
+font-size: 0.85em;
+}
+
+#wall-of-fame .learn-more-btn {
+padding: 10px 20px;
+font-size: 0.9em;
+}
+}
+
+/* --- Impact Stats Grid --- */
+/* In css/style.css, add these new styles for the Impact section */
+
+/* ============================================== */
+/* --- Impact Statistics Section --- */
+/* ============================================== */
+#impact-stats {
+background-color: var(--white-text); /* Or whatever background you prefer */
+/* Uses .section-padding and .animate-on-scroll */
+}
+
+#impact-stats .section-title {
+margin-bottom: 60px;
+}
+
+.impact-stats-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* 4 columns on desktop */
+gap: 30px;
+margin-top: 40px;
+justify-content: center; /* Center grid items if they don't fill the row */
+}
+
+.impact-stat-card {
+background-color: var(--light-grey-bg);
+border-radius: 10px;
+padding: 30px;
+text-align: center;
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: space-between; /* Distribute content vertically */
+min-height: 220px; /* Ensure consistent card height */
+box-sizing: border-box;
+}
+
+.impact-stat-card .number {
+font-size: 3.5em; /* Large numbers */
+font-weight: 700;
+color: var(--purple-main); /* Primary color for numbers */
+margin-bottom: 10px;
+line-height: 1; /* Prevent extra space above/below number */
+}
+
+.impact-stat-card p {
+font-size: 1.1em;
+color: var(--black-text);
+margin-bottom: 20px;
+font-weight: 500;
+}
+
+.progress-bar-container {
+width: 100%;
+background-color: var(--border-color); /* Light grey background for the bar */
+border-radius: 5px;
+height: 8px; /* Height of the progress bar */
+overflow: hidden; /* Ensure inner bar stays within bounds */
+margin-bottom: 10px;
+}
+
+.progress-bar {
+height: 100%;
+width: 0%; /* Starts at 0, animated by JS */
+background-color: var(--green-main); /* Green fill for progress */
+border-radius: 5px;
+transition: width 1s ease-out; /* Smooth animation for width change */
+}
+
+.percentage-text {
+font-size: 0.9em;
+color: var(--medium-grey-text);
+font-weight: 500;
+}
+
+
+/* ============================================== */
+/* --- Responsive Design (Media Queries) for Impact Statistics --- */
+/* ============================================== */
+
+@media (max-width: 992px) {
+.impact-stats-grid {
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* 2 columns on tablet */
+gap: 25px;
+}
+.impact-stat-card {
+padding: 25px;
+min-height: 200px;
+}
+.impact-stat-card .number {
+font-size: 3em;
+}
+.impact-stat-card p {
+font-size: 1em;
+}
+}
+
+@media (max-width: 768px) {
+.impact-stats-grid {
+grid-template-columns: 1fr; /* 1 column on mobile */
+max-width: 350px; /* Limit width for single column */
+margin-left: auto;
+margin-right: auto;
+gap: 20px;
+}
+.impact-stat-card {
+padding: 20px;
+min-height: 180px;
+}
+.impact-stat-card .number {
+font-size: 2.8em;
+}
+.impact-stat-card p {
+font-size: 0.95em;
+}
+.progress-bar-container {
+height: 6px;
+}
+.percentage-text {
+font-size: 0.85em;
+}
+}
+
+@media (max-width: 480px) {
+.impact-stat-card {
+padding: 15px;
+min-height: 160px;
+}
+.impact-stat-card .number {
+font-size: 2.5em;
+}
+.impact-stat-card p {
+font-size: 0.9em;
+}
+}
+
+
+
+/* ============================================== */
+/* --- Impact Statistics Section  */
+/* ============================================== */
+
+#impact-stats {
+padding: var(--section-padding-desktop); /* Keep existing top/bottom padding */
+padding-bottom: 120px; /* Increase this value to create more space below */
+/* Or, if you want to use your variables for consistency, define a larger variable:
+padding-bottom: var(--section-padding-large-bottom); */
+background-color: var(--white-text);
+overflow: hidden;
+}
+#impact-stats .section-title {
+margin-bottom: 60px;
+color: var(--primary-color); /* Ensure consistent color */
+text-align: center;
+}
+
+.impact-stats-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* 4 columns on desktop */
+gap: 30px;
+margin-top: 40px;
+justify-content: center; /* Center grid items if they don't fill the row */
+max-width: 1200px; /* Limit width of the grid for better aesthetics */
+margin-left: auto;
+margin-right: auto;
+}
+
+.impact-stat-card {
+background-color: var(--light-grey-bg);
+border-radius: 10px;
+padding: 30px;
+text-align: center;
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: space-between; /* Distribute content vertically */
+min-height: 220px; /* Ensure consistent card height */
+box-sizing: border-box;
+transition: transform 0.3s ease, box-shadow 0.3s ease; /* Add hover transition */
+}
+
+.impact-stat-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.impact-stat-card .number {
+font-size: 3.8em; /* Make numbers even larger */
+font-weight: 800; /* Make numbers bolder */
+color: var(--purple-main); /* Primary color for numbers */
+margin-bottom: 10px;
+line-height: 1; /* Prevent extra space above/below number */
+display: block; /* Ensure it's a block element */
+}
+
+.impact-stat-card p {
+font-size: 1.1em;
+color: var(--black-text);
+margin-bottom: 20px;
+font-weight: 500;
+}
+
+.progress-bar-container {
+width: 100%;
+background-color: var(--border-color); /* Light grey background for the bar */
+border-radius: 5px;
+height: 8px; /* Height of the progress bar */
+overflow: hidden; /* Ensure inner bar stays within bounds */
+margin-bottom: 10px;
+}
+
+.progress-bar {
+height: 100%;
+width: 0%; /* Starts at 0, animated by JS */
+background-color: var(--green-main); /* Green fill for progress */
+border-radius: 5px;
+transition: width 1.5s ease-out; /* Slower, smoother animation for width change */
+}
+
+.percentage-text {
+font-size: 0.95em; /* Slightly larger percentage text */
+color: var(--medium-grey-text);
+font-weight: 600; /* Make percentage text bolder */
+}
+
+
+/* ============================================== */
+/* --- Responsive Design (Media Queries) for Impact Statistics --- */
+/* ============================================== */
+
+@media (max-width: 992px) {
+.impact-stats-grid {
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* 2 columns on tablet */
+gap: 25px;
+}
+.impact-stat-card {
+padding: 25px;
+min-height: 200px;
+}
+.impact-stat-card .number {
+font-size: 3.2em;
+}
+.impact-stat-card p {
+font-size: 1em;
+}
+}
+
+@media (max-width: 768px) {
+.impact-stats-grid {
+grid-template-columns: 1fr; /* 1 column on mobile */
+max-width: 350px; /* Limit width for single column */
+margin-left: auto;
+margin-right: auto;
+gap: 20px;
+}
+.impact-stat-card {
+padding: 20px;
+min-height: 180px;
+}
+.impact-stat-card .number {
+font-size: 2.8em;
+}
+.impact-stat-card p {
+font-size: 0.95em;
+}
+.progress-bar-container {
+height: 6px;
+}
+.percentage-text {
+font-size: 0.85em;
+}
+}
+
+@media (max-width: 480px) {
+.impact-stat-card {
+padding: 15px;
+min-height: 160px;
+}
+.impact-stat-card .number {
+font-size: 2.5em;
+}
+.impact-stat-card p {
+font-size: 0.9em;
+}
+}
+
+/* In css/style.css, REPLACE your ENTIRE existing .sdg-list and .learn-more-button blocks with this */
+
+/* ============================================== */
+/* --- SDG Section (REVISED for Card Layout) --- */
+/* ============================================== */
+#sdgs {
+/* Uses .section-padding and .animate-on-scroll */
+background-color: var(--white-text); /* Ensure background is defined */
+}
+
+#sdgs .section-intro { /* Targeting the intro paragraph */
+max-width: 800px;
+margin: 0 auto 60px; /* Space below intro text */
+font-size: 1.1em;
+color: var(--medium-grey-text);
+text-align: center;
+}
+
+.sdg-grid { /* Changed from .sdg-list */
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Flexible 3-column layout */
+gap: 30px; /* Space between SDG cards */
+margin-top: 50px;
+justify-content: center; /* Center cards if they don't fill the row */
+}
+
+.sdg-card {
+background-color: var(--light-grey-bg);
+padding: 30px;
+border-radius: 10px;
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+display: flex; /* Use flexbox for content inside card */
+flex-direction: column;
+align-items: flex-start; /* Align text to the left */
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+border-top: 5px solid var(--green-main); /* Top accent border */
+}
+
+.sdg-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.sdg-card h3 {
+color: var(--purple-main); /* Use your primary color for headings */
+font-size: 1.6em;
+margin-bottom: 10px;
+line-height: 1.3;
+}
+
+.sdg-card p {
+color: var(--medium-grey-text);
+font-size: 1em;
+line-height: 1.6;
+margin-bottom: 20px;
+flex-grow: 1; /* Allow paragraph to take available space */
+}
+
+.read-more-sdg-btn {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+color: var(--green-main); /* Green text */
+font-weight: 600;
+text-decoration: none;
+transition: color 0.3s ease, transform 0.3s ease;
+margin-top: auto; /* Pushes button to the bottom of the card */
+}
+
+.read-more-sdg-btn:hover {
+color: var(--purple-main); /* Purple on hover */
+transform: translateX(5px); /* Slight movement on hover */
+}
+
+.read-more-sdg-btn i {
+font-size: 0.9em; /* Adjust arrow size */
+}
+
+/* Main "Explore All SDGs" Button */
+.sdg-main-button {
+margin-top: 60px; /* Space above the button */
+display: block; /* Make it a block to center with margin: auto */
+width: fit-content; /* Shrink to content width */
+margin-left: auto;
+margin-right: auto;
+/* Inherits .btn .btn-primary .btn-large styles for its appearance */
+}
+
+
+/* ============================================== */
+/* --- Responsive Design (Media Queries) for SDG Section --- */
+/* ============================================== */
+
+@media (max-width: 992px) {
+#sdgs .section-intro {
+font-size: 1em;
+margin-bottom: 40px;
+}
+.sdg-grid {
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 25px;
+}
+.sdg-card {
+padding: 25px;
+}
+.sdg-card h3 {
+font-size: 1.4em;
+}
+.sdg-card p {
+font-size: 0.95em;
+}
+.read-more-sdg-btn {
+font-size: 0.9em;
+}
+.sdg-main-button {
+margin-top: 40px;
+}
+}
+
+@media (max-width: 768px) {
+.sdg-grid {
+grid-template-columns: 1fr; /* Stack cards on mobile */
+gap: 20px;
+}
+.sdg-card {
+padding: 20px;
+}
+.sdg-card h3 {
+font-size: 1.2em;
+}
+.sdg-card p {
+font-size: 0.9em;
+}
+.read-more-sdg-btn {
+font-size: 0.85em;
+}
+.sdg-main-button {
+font-size: 0.95em;
+padding: 10px 20px;
+}
+}
+
+@media (max-width: 480px) {
+.sdg-card {
+padding: 15px;
+}
+.sdg-card h3 {
+font-size: 1.1em;
+}
+.sdg-card p {
+font-size: 0.85em;
+}
+.read-more-sdg-btn {
+font-size: 0.8em;
+}
+.sdg-main-button {
+font-size: 0.9em;
+padding: 8px 15px;
+}
+}
+
+/* In /* In css/style.css, REPLACE your ENTIRE existing .mentors-slider-section block with this */
+
+/* ============================================== */
+/* --- Mentors Static Grid Section (Homepage - REVISED) --- */
+/* ============================================== */
+.mentors-grid-section { /* Renamed from .mentors-slider-section */
+background-color: var(--light-grey-bg); /* Or var(--white-text) for alternating */
+padding: var(--section-padding-desktop); /* Ensure consistent padding from variables */
+}
+
+.mentors-grid-section .section-description {
+max-width: 800px;
+margin: 0 auto 60px;
+font-size: 1.1em;
+color: var(--medium-grey-text);
+text-align: center;
+}
+
+.mentor-grid-homepage { /* New class for the grid container */
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Flexible 3-column layout */
+gap: 30px; /* Space between mentor cards */
+justify-content: center; /* Center cards if they don't fill the row */
+margin: 0 auto; /* Center the grid container itself */
+max-width: 1000px; /* Limit the max width of the grid for better aesthetics */
+}
+
+/* Re-using existing .mentor-card styles for individual cards */
+.mentor-card {
+background-color: var(--white-text);
+border-radius: 10px;
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+overflow: hidden;
+text-align: center;
+padding: 25px; /* Ensure padding inside the card */
+display: flex;
+flex-direction: column;
+align-items: center;
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+border-bottom: 5px solid var(--green-main); /* Accent border */
+min-height: 380px; /* Ensure consistent height for cards */
+box-sizing: border-box; /* Include padding/border in width */
+}
+
+.mentor-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+}
+
+.mentor-card .mentor-photo {
+width: 150px; /* Fixed width for circular photos */
+height: 150px; /* Fixed height for circular photos */
+border-radius: 50%; /* Make it circular */
+object-fit: cover; /* Ensures image covers the circle without distortion */
+border: 4px solid var(--purple-main); /* Border around photo */
+margin-bottom: 20px;
+box-shadow: 0 0 0 5px rgba(111, 45, 189, 0.1); /* Subtle outer glow */
+display: block; /* Ensure image is a block element */
+}
+
+.mentor-card h3 {
+color: var(--purple-main);
+font-size: 1.8em;
+margin-bottom: 5px;
+}
+
+.mentor-card .mentor-title {
+color: var(--green-main);
+font-size: 1.1em;
+font-weight: 600;
+margin-bottom: 15px;
+}
+
+.mentor-card .mentor-bio {
+color: var(--medium-grey-text);
+font-size: 0.95em;
+line-height: 1.6;
+margin-bottom: 20px;
+flex-grow: 1; /* Allows bio to take available space if varying lengths */
+}
+
+.mentor-card .mentor-social {
+margin-top: auto; /* Pushes social icons to the bottom */
+display: flex;
+gap: 15px;
+}
+
+.mentor-card .mentor-social a {
+color: var(--light-grey-text);
+font-size: 1.8em;
+transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.mentor-card .mentor-social a:hover {
+color: var(--purple-main); /* Change color on hover */
+transform: scale(1.1);
+}
+
+/* "View All Mentors" Button Centering */
+.view-all-mentors-btn {
+display: block; /* Make it a block element */
+margin: 0 auto; /* Center it horizontally */
+width: fit-content; /* Shrink to content width */
+margin-top: 40px !important; /* Ensure margin top is applied */
+}
+
+
+/* ============================================== */
+/* --- Responsive Design (Media Queries) for Mentors Static Grid --- */
+/* ============================================== */
+
+@media (max-width: 992px) {
+.mentors-grid-section .section-description {
+font-size: 1em;
+margin-bottom: 40px;
+}
+.mentor-grid-homepage {
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* 2 columns on tablet */
+max-width: 600px; /* Adjust max-width for tablet */
+}
+.mentor-card {
+min-height: 350px; /* Adjust min-height for tablet */
+}
+.mentor-card .mentor-photo {
+width: 120px;
+height: 120px;
+border-width: 3px;
+}
+.mentor-card h3 {
+font-size: 1.6em;
+}
+.mentor-card .mentor-title {
+font-size: 1em;
+}
+.mentor-card .mentor-bio {
+font-size: 0.9em;
+}
+.mentor-card .mentor-social a {
+font-size: 1.5em;
+}
+.view-all-mentors-btn {
+margin-top: 30px !important; /* Adjust margin for tablet */
+}
+}
+
+@media (max-width: 768px) {
+.mentor-grid-homepage {
+grid-template-columns: 1fr; /* 1 column on mobile */
+max-width: 350px; /* Adjust max-width for mobile */
+}
+.mentor-card {
+min-height: 300px; /* Adjust min-height for mobile */
+}
+.mentor-card .mentor-photo {
+width: 100px;
+height: 100px;
+border-width: 2px;
+}
+.mentor-card h3 {
+font-size: 1.4em;
+}
+.mentor-card .mentor-title {
+font-size: 0.9em;
+}
+.mentor-card .mentor-bio {
+font-size: 0.85em;
+}
+.mentor-card .mentor-social a {
+font-size: 1.3em;
+}
+.view-all-mentors-btn {
+margin-top: 20px !important; /* Adjust margin for mobile */
+}
+}
+
+@media (max-width: 480px) {
+.mentor-card {
+padding: 15px; /* Smaller padding for very small screens */
+min-height: 280px; /* Adjust min-height for very small screens */
+}
+.mentor-card .mentor-photo {
+width: 80px;
+height: 80px;
+}
+.mentor-card h3 {
+font-size: 1.2em;
+}
+.mentor-card .mentor-title {
+font-size: 0.8em;
+}
+.mentor-card .mentor-bio {
+font-size: 0.8em;
+}
+.mentor-card .mentor-social a {
+font-size: 1.1em;
+}
+}
